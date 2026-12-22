@@ -1,6 +1,9 @@
 # -*- coding: utf-8 -*-
 """Capa 1: /firma, /equipo, /equipo/{socio}, /contacto."""
 
+import os
+
+
 def build(g):
     add = g["add"]; esc = g["esc"]; SITE = g["SITE"]; SOCIOS = g["SOCIOS"]
     ARTICLES = g["ARTICLES"]; socio_by_slug = g["socio_by_slug"]
@@ -490,12 +493,22 @@ def build(g):
 
     # =====================================================================
     # /equipo/socios  — el equipo (personas); se llega con el botón "Equipo"
-    # Retratos generativos como placeholder (hover: escala de grises -> color
-    # + acercamiento); se reemplazan por fotografías reales cuando estén.
+    # Fotografías: basta con guardar assets/img/equipo/{slug}.webp (4:5) y
+    # assets/img/equipo/grupo.webp (3:2) y regenerar. Sin archivo, el retrato
+    # muestra las iniciales y la foto de grupo no se publica.
+    # Hover: escala de grises -> color + acercamiento.
     # =====================================================================
+    def equipo_foto(nombre):
+        rel = f"/assets/img/equipo/{nombre}.webp"
+        return rel if os.path.exists(os.path.join(g["ROOT"], rel.lstrip("/"))) else None
+
     def socio_portrait(s):
+        foto = equipo_foto(s["slug"])
+        if foto:
+            return (f'<img class="socio-ph" src="{foto}" width="960" height="1200" '
+                    f'alt="Retrato de {esc(s["nombre"])}">')
         p = s["nombre"].split()
-        ini = (p[0][0] + (p[-1][0] if len(p) > 1 else "")).upper()
+        ini = s.get("iniciales") or (p[0][0] + (p[-1][0] if len(p) > 1 else "")).upper()
         sid = s["slug"]
         return (
             f'<svg class="socio-ph" viewBox="0 0 320 400" preserveAspectRatio="xMidYMid slice" '
@@ -517,6 +530,9 @@ def build(g):
             f'<span class="socio-photo">{socio_portrait(s)}</span>'
             f'<span class="socio-meta"><span class="socio-name">{esc(s["nombre"])}</span>'
             f'<span class="socio-rama">{esc(s["practica"])}</span></span></a>')
+    grupo = equipo_foto("grupo")
+    grupo_html = (f'<figure class="equipo-grupo"><img src="{grupo}" width="2000" height="1333" '
+                  f'loading="lazy" alt="Socios de Veraly Grupo Jurídico"></figure>') if grupo else ""
     equipo_socios_body = f'''
 {section("""
   <p class="eyebrow">El equipo</p>
@@ -527,6 +543,7 @@ def build(g):
 
 <section class="socios-grid-sec">
   <div class="socios-grid">{socio_cards}</div>
+  {grupo_html}
   <div class="container">
     <div class="cta-row" style="margin-top:clamp(40px,6vw,72px)"><a class="btn btn--ghost" href="/equipo/">Volver a las prácticas</a>{agendar("Solicitar una consulta")}</div>
   </div>

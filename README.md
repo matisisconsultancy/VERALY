@@ -84,7 +84,7 @@ brandbook. Objetivos: WCAG 2.1 AA, JS mínimo, HTML semántico citable por IA.
 
 Marcados en el código con `TODO` / notas. Ver §17 de la especificación:
 
-- **03** Formación, títulos y cargos de los cinco socios (bloquea `/equipo`).
+- **03** Formación, títulos y cargos de los cuatro socios publicados (bloquea `/equipo`).
 - **05** Dominio canónico (`veraly.co` vs. dominio de Semrush) — bloquea despliegue.
 - **06** Aprobación de aviso de privacidad y aviso legal.
 - **07** Dirección física, teléfono y correo definitivos (footer/contacto).

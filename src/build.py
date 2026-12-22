@@ -66,6 +66,10 @@ SOCIOS = [
     {"slug": "juan-david-naar", "nombre": "Juan David Naar",
      "practica": "Derecho penal y derecho informático",
      "aporte": "Conduce la defensa penal por los artículos 316 y 316A y la evidencia digital del esquema, desde los actos urgentes hasta el juicio oral."},
+    # Reincorporado a petición de la firma (correo del 17 de noviembre de 2026).
+    {"slug": "javier-francisco-pisciotti-bayter", "nombre": "Javier Francisco Pisciotti Bayter", "iniciales": "JP",
+     "practica": "Derecho laboral y de seguros",
+     "aporte": "Resuelve las reclamaciones laborales de la sociedad intervenida y la exposición de las pólizas y garantías vinculadas al recaudo."},
 ]
 
 ARTICLES = [
