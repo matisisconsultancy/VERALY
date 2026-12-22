@@ -538,7 +538,7 @@ def build(g):
             f'<span class="socio-rama">{esc(s["practica"])}</span></span></a>')
     grupo = equipo_foto("grupo")
     grupo_html = (f'<figure class="equipo-grupo"><img src="{grupo}" width="2000" height="1333" '
-                  f'loading="lazy" alt="Socios de Veraly Grupo Jurídico"></figure>') if grupo else ""
+                  f'loading="lazy" alt="De izquierda a derecha: Javier Francisco Pisciotti Bayter, Miguel Bayter, Juan David Naar y Kewin Santiago Canizales, socios de Veraly Grupo Jurídico"></figure>') if grupo else ""
     equipo_socios_body = f'''
 {section("""
   <p class="eyebrow">El equipo</p>

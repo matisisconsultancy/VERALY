@@ -2364,3 +2364,5 @@ h1,h2,h3,
   font-family:var(--display);font-weight:500}
 /* la cursiva de énfasis en los titulares queda en Playfair Display italic */
 .pr-accent{font-family:var(--display);font-style:italic;font-weight:500}
+/* Ficha de socio: el enlace de vuelta queda libre de la cabecera fija */
+.section.socio-detail{padding-top:calc(var(--head-h) + 44px)}

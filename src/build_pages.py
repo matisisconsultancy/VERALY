@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 """Definición del contenido de cada página. Copy final de la especificación v1.0."""
 
+import os as _os
+
 def build(g):
     add = g["add"]; esc = g["esc"]; SITE = g["SITE"]
     SOCIOS = g["SOCIOS"]; ARTICLES = g["ARTICLES"]; SITUACIONES = g["SITUACIONES"]
@@ -143,7 +145,9 @@ def build(g):
             "@context": "https://schema.org", "@type": "Person",
             "name": s["nombre"], "jobTitle": "Socio · " + s["practica"],
             "worksFor": {"@type": "LegalService", "name": SITE["name"]},
-            "url": B + "/equipo/socios/" + s["slug"] + "/"
+            "url": B + "/equipo/socios/" + s["slug"] + "/",
+            **({"image": f"{B}/assets/img/equipo/{s['slug']}.webp"}
+               if _os.path.exists(_os.path.join(g["ROOT"], "assets/img/equipo", s["slug"] + ".webp")) else {}),
         }
 
     def breadcrumb_schema(items):
