@@ -15,8 +15,8 @@
   --accent-ink:#89F5E5;  /* acento como TEXTO/gráfico fino (menta en oscuro) */
   --text:#D9F6EF;        /* texto principal */
   --on-light:#05292C;    /* texto sobre menta */
-  --dim:rgba(217,246,239,.70);
-  --dim-2:rgba(217,246,239,.48);
+  --dim:rgba(217,246,239,.76);
+  --dim-2:rgba(217,246,239,.62);
   --line:rgba(137,245,229,.30);
   --line-soft:rgba(217,246,239,.12);
   --grid-line:rgba(137,245,229,.14); /* trazos de circuito */
@@ -84,8 +84,8 @@ body.theme-light{
   --panel:#FFFFFF;       /* superficie / tarjeta */
   --panel-2:#F1F7F5;     /* realce de fila (gris muy claro, como el referente) */
   --text:#05292C;        /* casi-negro (leve tinte teal) */
-  --dim:rgba(5,41,44,.60);
-  --dim-2:rgba(5,41,44,.42);
+  --dim:rgba(5,41,44,.74);
+  --dim-2:rgba(5,41,44,.66);
   --line:rgba(5,41,44,.13);
   --line-soft:rgba(5,41,44,.09);
   --grid-line:rgba(5,41,44,.05);
@@ -97,7 +97,7 @@ body.theme-light{
 /* Isla clara: sección con fondo blanco dentro de una página oscura */
 .section-light{
   --bg:#FFFFFF;--ink:#EEF5F2;--panel:#FFFFFF;--panel-2:#F1F7F5;--text:#05292C;
-  --dim:rgba(5,41,44,.60);--dim-2:rgba(5,41,44,.42);--line:rgba(5,41,44,.13);
+  --dim:rgba(5,41,44,.74);--dim-2:rgba(5,41,44,.66);--line:rgba(5,41,44,.13);
   --line-soft:rgba(5,41,44,.09);--grid-line:rgba(5,41,44,.05);--accent-ink:#1D6F66;
   background:#FFFFFF;color:var(--text)}
 /* en la isla clara, el emblema de puntos va sin caja y el número en tono oscuro */
@@ -263,7 +263,7 @@ a:hover>.ico-ar--ne,.ar-hover:hover .ico-ar--ne{transform:rotate(-45deg) transla
    en todas las páginas, claras u oscuras. Todos los heroes son banda oscura,
    así que el logo y los enlaces claros se leen siempre sobre el degradado. */
 .site-header{--bg:#05292C;--ink:#03191B;--panel:#073A3F;--panel-2:#0A4A50;--text:#D9F6EF;
-  --dim:rgba(217,246,239,.80);--dim-2:rgba(217,246,239,.54);--line-soft:rgba(217,246,239,.12);
+  --dim:rgba(217,246,239,.80);--dim-2:rgba(217,246,239,.62);--line-soft:rgba(217,246,239,.12);
   --accent-ink:#89F5E5;--on-light:#05292C}
 .site-header.floating{position:fixed;top:0;left:0;right:0;z-index:100;
   /* Velo oscuro: opaco donde está el menú (contraste accesible sobre cualquier
@@ -410,7 +410,7 @@ a:hover>.ico-ar--ne,.ar-hover:hover .ico-ar--ne{transform:rotate(-45deg) transla
    y legible sobre la banda de video, con el fondo visible por detrás. */
 .hero,.sol-hero{position:relative;overflow:clip;
   --bg:#05292C;--ink:#03191B;--panel:#073A3F;--panel-2:#0A4A50;--text:#D9F6EF;
-  --dim:rgba(217,246,239,.72);--dim-2:rgba(217,246,239,.48);
+  --dim:rgba(226,248,243,.94);--dim-2:rgba(226,248,243,.86);
   --line:rgba(137,245,229,.28);--accent-ink:#89F5E5;color:var(--text)}
 /* Fondo neutro casi-negro (no verde): si el video tarda un instante en pintar,
    el destello no se nota; el póster (fotograma real) aparece de inmediato. */
@@ -420,14 +420,13 @@ a:hover>.ico-ar--ne,.ar-hover:hover .ico-ar--ne{transform:rotate(-45deg) transla
 /* Sin "película de color": solo un degradado NEUTRO (negro) para anclar el
    texto arriba y abajo; el centro deja ver el video en sus colores reales. */
 .hero-media::after{content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(0,0,0,.52) 0%,rgba(0,0,0,.22) 34%,rgba(0,0,0,.18) 58%,rgba(0,0,0,.6) 100%)}
+  background:linear-gradient(180deg,rgba(0,0,0,.56) 0%,rgba(0,0,0,.42) 34%,rgba(0,0,0,.44) 58%,rgba(0,0,0,.66) 100%)}
 .hero>.container,.sol-hero>.container,.contact-hero-in{position:relative;z-index:2}
 /* Sombra sutil en el texto del hero: legible sobre cualquier fotograma sin
    necesidad de un velo de color encima del video. */
 .hero>.container,.sol-hero>.container,.contact-hero-in{
   text-shadow:0 1px 2px rgba(0,0,0,.42),0 2px 22px rgba(0,0,0,.34)}
 .hero .btn,.sol-hero .btn,.contact-hero-in .btn,.hero .nav-cta-btn{text-shadow:none}
-@media (prefers-reduced-motion:reduce){.hero-media-el{opacity:.5}}
 
 /* ---------- Rejillas / tarjetas ---------- */
 .grid{display:grid;gap:var(--gutter)}
@@ -709,7 +708,7 @@ html.js .pr-timeline.in .pr-tl-row:nth-child(4){transition-delay:.24s}
 
 /* ---------- Breadcrumbs ---------- */
 .crumbs{font-family:var(--ui);font-size:var(--step--1);color:var(--dim-2);padding-top:calc(var(--head-h) + 22px)}
-.crumbs a{color:var(--dim);text-decoration:none}
+.crumbs a{color:var(--dim);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.25em}
 .crumbs a:hover{color:var(--accent)}
 .crumbs span{margin:0 .5em;color:var(--dim-2)}
 /* Migas integradas en el hero (sobre el video): claras y sin ocupar su propio
@@ -751,7 +750,7 @@ html.js .pr-timeline.in .pr-tl-row:nth-child(4){transition-delay:.24s}
 .site-footer{
   /* Se fija la paleta OSCURA: el footer permanece oscuro incluso bajo body.theme-light */
   --bg:#05292C; --ink:#03191B; --panel:#073A3F; --panel-2:#0A4A50;
-  --text:#D9F6EF; --dim:rgba(217,246,239,.66); --dim-2:rgba(217,246,239,.44);
+  --text:#D9F6EF; --dim:rgba(217,246,239,.76); --dim-2:rgba(217,246,239,.62);
   --line:rgba(137,245,229,.28); --line-soft:rgba(217,246,239,.12); --accent-ink:#89F5E5;
   background:var(--ink);color:var(--text);
   border-top:1px solid var(--line-soft);margin-top:var(--sp-xl)}
@@ -779,7 +778,7 @@ body.flush-footer .site-footer{margin-top:0}
   padding-block:clamp(32px,4vw,48px);border-top:1px solid var(--line-soft)}
 @media (max-width:560px){.footer-nav{grid-template-columns:1fr 1fr;gap:var(--sp-l) var(--gutter)}}
 .fn-col{display:flex;flex-direction:column;gap:12px}
-.fn-col h4{font-family:var(--mono);font-size:.66rem;text-transform:uppercase;
+.fn-col h2{font-family:var(--mono);font-size:.66rem;text-transform:uppercase;
   letter-spacing:.2em;color:var(--dim-2);font-weight:500;margin:0 0 6px}
 .fn-col a{color:var(--dim);text-decoration:none;font-size:var(--step-0);transition:color .18s;width:fit-content}
 .fn-col a:hover{color:var(--accent-ink)}
@@ -827,7 +826,7 @@ body.flush-footer .site-footer{margin-top:0}
 @media (prefers-reduced-motion:reduce){.clarity-sec::before{animation:none}}
 .clarity-card{position:relative;overflow:hidden;border-radius:20px;isolation:isolate;
   --bg:#05292C;--ink:#03191B;--panel:#073A3F;--text:#D9F6EF;--dim:rgba(217,246,239,.74);
-  --dim-2:rgba(217,246,239,.5);--accent-ink:#89F5E5;--line:rgba(137,245,229,.28);color:var(--text);
+  --dim-2:rgba(217,246,239,.62);--accent-ink:#89F5E5;--line:rgba(137,245,229,.28);color:var(--text);
   --ico-isotipo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-140 -140 280 280' fill='none'%3E%3Cg stroke='white' stroke-width='17.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M -29.2 -120.8 L 0.0 -39.6 L 39.6 -72.0'/%3E%3Cpath d='M 105.6 -64.8 L 37.6 -12.0 L 80.4 15.6'/%3E%3Cpath d='M 94.4 80.4 L 23.2 32.0 L 10.0 81.2'/%3E%3Cpath d='M -47.2 114.8 L -23.2 32.0 L -74.0 34.8'/%3E%3Cpath d='M -124.0 -9.6 L -37.6 -12.0 L -56.0 -59.6'/%3E%3C/g%3E%3Ccircle cx='0' cy='0' r='16.0' fill='white'/%3E%3C/svg%3E");
   border:1px solid rgba(137,245,229,.18);
   /* Panel con profundidad tipo "glass": gradientes translúcidos + halo + brillo
@@ -1418,7 +1417,7 @@ html.js .step-visual.ico-ok .ico-solid--step{display:none}
    ============================================================ */
 /* isla oscura: fija la paleta oscura aunque la página esté en theme-light */
 .force-dark,.plz-sec{--bg:#05292C;--ink:#03191B;--panel:#073A3F;--panel-2:#0A4A50;--text:#D9F6EF;
-  --dim:rgba(217,246,239,.66);--dim-2:rgba(217,246,239,.44);--line:rgba(137,245,229,.28);
+  --dim:rgba(217,246,239,.76);--dim-2:rgba(217,246,239,.62);--line:rgba(137,245,229,.28);
   --line-soft:rgba(217,246,239,.12);--accent-ink:#89F5E5}
 /* tarjetas del reveal cuando nombran las vías (no son enlaces) */
 /* pista muy larga = cada frase se ilumina y se sostiene el tiempo suficiente
@@ -1574,7 +1573,7 @@ body.has-cookie .wa-fab{bottom:calc(var(--cookie-h,120px) + clamp(14px,3vw,22px)
   display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;
   box-shadow:0 -12px 40px rgba(0,0,0,.3)}
 .cookie-bar p{margin:0;color:var(--dim);font-size:var(--step--1);max-width:64ch}
-.cookie-bar a{color:var(--accent)}
+.cookie-bar a{color:var(--accent-ink)}
 .cookie-actions{display:flex;gap:10px;flex-wrap:wrap}
 @media (max-width:560px){.cookie-actions{width:100%}.cookie-actions .btn{flex:1}}
 
@@ -2058,7 +2057,8 @@ html:not(.js) .via-bar[data-i="2"] .via-bar-col i{height:100%}
   background:var(--accent-ink);box-shadow:0 0 12px -2px var(--accent-ink);transition:height .18s linear}
 html:not(.js) .jn-fill{height:100%}
 .jn-phase{position:relative;display:grid;grid-template-columns:46px 1fr;gap:clamp(16px,2vw,34px);
-  padding-bottom:clamp(20px,2.6vw,38px);opacity:.5;transition:opacity .55s ease}
+  padding-bottom:clamp(20px,2.6vw,38px);opacity:.68;transition:opacity .55s ease}
+.jn-phase:not(.is-on) :is(.jn-n,.jn-tag){color:var(--text)}
 .jn-phase:last-child{padding-bottom:0}
 .jn-phase.is-on{opacity:1}
 .jn-node{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;
@@ -2221,7 +2221,7 @@ html.js .jn-phase.open .jn-actions li{opacity:1;transform:none}
 .contact-hero{position:relative;overflow:clip;background:var(--ink);min-height:100vh;min-height:100svh;
   display:flex;align-items:flex-end;
   --bg:#05292C;--ink:#03191B;--panel:#073A3F;--text:#D9F6EF;--dim:rgba(217,246,239,.7);
-  --dim-2:rgba(217,246,239,.48);--accent-ink:#89F5E5;--line:rgba(137,245,229,.28)}
+  --dim-2:rgba(217,246,239,.62);--accent-ink:#89F5E5;--line:rgba(137,245,229,.28)}
 /* isotipo de marca en líneas, como marca de agua a la derecha (no puntos) */
 .contact-hero-mark{position:absolute;top:50%;right:clamp(-70px,-1vw,10px);transform:translateY(-50%);
   width:clamp(300px,40vw,580px);aspect-ratio:1;color:var(--accent-ink);opacity:.14;pointer-events:none;z-index:1}

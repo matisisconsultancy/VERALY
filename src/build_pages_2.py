@@ -184,6 +184,7 @@ def build(g):
         "title": "La firma · Veraly Grupo Jurídico",
         "description": "Cómo trabaja Veraly los procesos por captación masiva en sus tres frentes: administrativo, penal y civil.",
         "active": "firma",
+        "schema": [breadcrumb_schema([("Inicio", "/"), ("La firma", "/firma/")])],
     }, firma_body)
 
     # =====================================================================
@@ -346,7 +347,7 @@ def build(g):
     for i, pr in enumerate(PRACTICAS_DEV, 1):
         hv = ((i - 1) % 5) + 1  # mismo clip/póster que el hero de su página
         prac_rows += f'''<a class="prac-row" href="/equipo/{pr["slug"]}/">
-  <img class="pr-preview" src="/assets/video/poster-{hv}.webp" alt="" aria-hidden="true" loading="lazy">
+  <img class="pr-preview" src="/assets/video/poster-{hv}.webp" alt="" aria-hidden="true" width="1280" height="720" loading="lazy">
   <span class="pr-n">{i:02d}</span>
   <span class="pr-t">{esc(pr["rama"])}</span>
   <span class="pr-d">{esc(pr["card"])}</span>
@@ -498,6 +499,11 @@ def build(g):
     # muestra las iniciales y la foto de grupo no se publica.
     # Hover: escala de grises -> color + acercamiento.
     # =====================================================================
+    def titulo_socio(nombre):
+        # Google corta los títulos hacia los 60 caracteres.
+        largo = f"{nombre} · Socio · Veraly Grupo Jurídico"
+        return largo if len(largo) <= 60 else f"{nombre} · Socio · Veraly"
+
     def equipo_foto(nombre):
         rel = f"/assets/img/equipo/{nombre}.webp"
         return rel if os.path.exists(os.path.join(g["ROOT"], rel.lstrip("/"))) else None
@@ -589,7 +595,7 @@ def build(g):
 </section>
 '''
         add(url, {
-            "title": f'{s["nombre"]} · Socio · Veraly Grupo Jurídico',
+            "title": titulo_socio(s["nombre"]),
             "description": f'{s["nombre"]}, socio de Veraly Grupo Jurídico en {practica_lc}, aplicada a la defensa en captación masiva.',
             "active": "equipo", "body_class": "theme-light flush-footer",
             "schema": [
@@ -683,4 +689,5 @@ def build(g):
         "title": "Contacto · Veraly Grupo Jurídico",
         "description": "Reserve una primera conversación con Veraly Grupo Jurídico en Bogotá. Verificación previa de conflicto de interés.",
         "active": "contacto",
+        "schema": [breadcrumb_schema([("Inicio", "/"), ("Contacto", "/contacto/")])],
     }, contacto_body)

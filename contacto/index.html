@@ -29,9 +29,10 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/playfair-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/fonts.css">
-<link rel="stylesheet" href="/assets/css/styles.css">
-
+<link rel="preload" href="/assets/video/poster-3.webp?v=e5387b44" as="image" fetchpriority="high">
+<link rel="stylesheet" href="/assets/css/fonts.css?v=b24c1df5">
+<link rel="stylesheet" href="/assets/css/styles.css?v=9477ed49">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://veraly.com.co/"}, {"@type": "ListItem", "position": 2, "name": "Contacto", "item": "https://veraly.com.co/contacto/"}]}</script>
 </head>
 <body class="">
 <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -66,7 +67,7 @@
 <main id="main" tabindex="-1">
 
 <section class="contact-hero">
-  <div class="hero-media" aria-hidden="true"><video class="hero-media-el" autoplay muted loop playsinline preload="auto" poster="/assets/video/poster-3.webp"><source src="/assets/video/hero-3.webm" type="video/webm"><source src="/assets/video/hero-3.mp4" type="video/mp4"></video></div>
+  <div class="hero-media" aria-hidden="true"><video class="hero-media-el" autoplay muted loop playsinline preload="auto" poster="/assets/video/poster-3.webp?v=e5387b44"><source src="/assets/video/hero-3.webm?v=71810cfb" type="video/webm"><source src="/assets/video/hero-3.mp4?v=b9f10a87" type="video/mp4"></video></div>
   <div class="contact-hero-mark" aria-hidden="true"><svg viewBox="-140 -140 280 280" fill="none" aria-hidden="true" focusable="false"><g stroke="currentColor" stroke-width="17.6" stroke-linecap="round" stroke-linejoin="round"><path d="M -29.2 -120.8 L 0.0 -39.6 L 39.6 -72.0"/><path d="M 105.6 -64.8 L 37.6 -12.0 L 80.4 15.6"/><path d="M 94.4 80.4 L 23.2 32.0 L 10.0 81.2"/><path d="M -47.2 114.8 L -23.2 32.0 L -74.0 34.8"/><path d="M -124.0 -9.6 L -37.6 -12.0 L -56.0 -59.6"/></g><circle cx="0" cy="0" r="16.0" fill="currentColor"/></svg></div>
   <div class="container contact-hero-in">
     <p class="eyebrow">Contacto</p>
@@ -178,7 +179,7 @@
 
   <div class="container footer-nav">
     <nav class="fn-col" aria-label="Navegación del pie">
-      <h4>Navegación</h4>
+      <h2>Navegación</h2>
       <a href="/firma/">La firma</a>
       <a href="/equipo/">Prácticas</a>
       <a href="/analisis/">Análisis</a>
@@ -186,11 +187,11 @@
       <a href="/contacto/">Contacto</a>
     </nav>
     <nav class="fn-col" aria-label="Soluciones">
-      <h4>Soluciones</h4>
+      <h2>Soluciones</h2>
       <a href="/afectados-por-captacion-masiva/">Perdí dinero en un esquema de captación</a><a href="/defensa-en-captacion-masiva/">Me investigan o me vincularon</a><a href="/cumplimiento-en-recaudo-masivo/">Mi empresa recauda de muchas personas</a>
     </nav>
     <nav class="fn-col" aria-label="Legal">
-      <h4>Legal</h4>
+      <h2>Legal</h2>
       <a href="/aviso-de-privacidad/">Aviso de privacidad</a>
       <a href="/aviso-legal/">Aviso legal</a>
       <a href="/politica-de-cookies/">Política de cookies</a>
@@ -207,13 +208,13 @@
   </div>
 </footer>
 
-<a class="wa-fab" href="https://wa.me/573225126199" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" data-whatsapp data-pos="fab">
+<aside aria-label="Contacto rápido"><a class="wa-fab" href="https://wa.me/573225126199" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" data-whatsapp data-pos="fab">
   <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 .5C7.4.5.5 7.4.5 16c0 2.8.7 5.4 2 7.7L.5 31.5l8-2.1c2.2 1.2 4.8 1.9 7.5 1.9 8.6 0 15.5-6.9 15.5-15.5S24.6.5 16 .5zm0 28c-2.5 0-4.8-.7-6.8-1.8l-.5-.3-4.7 1.2 1.3-4.6-.3-.5C3.9 20.4 3.2 18.3 3.2 16 3.2 8.9 8.9 3.2 16 3.2S28.8 8.9 28.8 16 23.1 28.5 16 28.5zm7-9.6c-.4-.2-2.3-1.1-2.6-1.3-.4-.1-.6-.2-.9.2-.3.4-1 1.3-1.2 1.5-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3.1-1.9-1.1-1-1.9-2.3-2.1-2.7-.2-.4 0-.6.2-.8.2-.2.4-.4.5-.7.2-.2.2-.4.3-.6.1-.3 0-.5 0-.7 0-.2-.9-2.1-1.2-2.9-.3-.7-.6-.6-.9-.7h-.7c-.2 0-.6.1-1 .5-.3.4-1.3 1.3-1.3 3.1s1.3 3.6 1.5 3.9c.2.3 2.6 4 6.3 5.6.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.6.2-1.8-.1-.1-.3-.2-.7-.4z"/></svg>
   <span class="wa-fab-label">WhatsApp</span>
-</a>
-<script src="/assets/js/main.js" defer></script>
-<script src="/assets/js/legal-motion.js" defer></script>
-<script src="/assets/js/legal-icons.js" defer></script>
-<script src="/assets/js/hero-video.js" defer></script>
+</a></aside>
+<script src="/assets/js/main.js?v=c81f8156" defer></script>
+<script src="/assets/js/legal-motion.js?v=e47fd4c8" defer></script>
+<script src="/assets/js/legal-icons.js?v=8126b38f" defer></script>
+<script src="/assets/js/hero-video.js?v=37d1c8c6" defer></script>
 </body>
 </html>

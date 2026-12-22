@@ -8,7 +8,7 @@ esos archivos tal cual. Fuente de verdad del copy: especificación funcional v1.
 
 Uso:  python3 src/build.py
 """
-import os, json, html, re, shutil
+import os, json, html, re, shutil, hashlib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -277,7 +277,7 @@ def footer_html():
 
   <div class="container footer-nav">
     <nav class="fn-col" aria-label="Navegación del pie">
-      <h4>Navegación</h4>
+      <h2>Navegación</h2>
       <a href="/firma/">La firma</a>
       <a href="/equipo/">Prácticas</a>
       <a href="/analisis/">Análisis</a>
@@ -285,11 +285,11 @@ def footer_html():
       <a href="/contacto/">Contacto</a>
     </nav>
     <nav class="fn-col" aria-label="Soluciones">
-      <h4>Soluciones</h4>
+      <h2>Soluciones</h2>
       {soluciones}
     </nav>
     <nav class="fn-col" aria-label="Legal">
-      <h4>Legal</h4>
+      <h2>Legal</h2>
       <a href="/aviso-de-privacidad/">Aviso de privacidad</a>
       <a href="/aviso-legal/">Aviso legal</a>
       <a href="/politica-de-cookies/">Política de cookies</a>
@@ -332,8 +332,8 @@ def burst_svg():
 
 
 def hero_media(variant=1):
-    """Capa de video en loop para el fondo de los heroes. Hay cuatro tomas
-    (1–4), sin el rótulo 'Bogotá', que se reparten entre páginas para que cada
+    """Capa de video en loop para el fondo de los heroes. Hay cinco tomas
+    (1–5; origen y licencia en assets/video/CREDITOS.md) que se reparten entre páginas para que cada
     hero muestre una escena distinta. El póster (fotograma real de la misma
     toma) se ve de inmediato, así no hay destello de fondo al cambiar de página."""
     try:
@@ -355,13 +355,13 @@ _tl_counter = [0]
 
 def tl_video_media():
     """Media de galería tipo timeline: cada llamada usa una escena distinta (de
-    las cuatro tomas) para que no se repita el mismo preview. El póster se ve por
+    las cinco tomas) para que no se repita el mismo preview. El póster se ve por
     defecto y el video real se reproduce al pasar el cursor."""
     _tl_counter[0] += 1
     v = ((_tl_counter[0] - 1) % 5) + 1
     return (f'<div class="pr-tl-media pr-tl-media--video">'
             f'<div class="pr-tl-par">'
-            f'<img class="pr-tl-poster" src="/assets/video/poster-{v}.webp" alt="" aria-hidden="true">'
+            f'<img class="pr-tl-poster" src="/assets/video/poster-{v}.webp" alt="" aria-hidden="true" width="1280" height="720" loading="lazy">'
             f'<video class="pr-tl-anim" muted loop playsinline preload="none" '
             f'poster="/assets/video/poster-{v}.webp">'
             f'<source src="/assets/video/hero-{v}.webm" type="video/webm">'
@@ -601,7 +601,7 @@ def marco_reveal(eyebrow="El marco que trabajamos", phrases=None, cards=None, se
         f'<span class="t-k">{esc(k)}</span><span class="t-d">{esc(d)}</span>'
         f'<span class="rc-go" aria-hidden="true">Ver norma <i>↗</i></span></a>'
         for k, d, u in cards)
-    cards_html = f'<div class="reveal-cards" aria-hidden="true">{rc}</div>' if cards else ""
+    cards_html = f'<div class="reveal-cards">{rc}</div>' if cards else ""
     # Sin tarjetas (solo frases) => rotación automática por tiempo, sin fijar
     # la sección; con tarjetas => reveal por scroll.
     auto = ' data-autorotate="1"' if not cards else ''
@@ -629,10 +629,10 @@ def assistant_html():
     # Botón flotante de WhatsApp, en color de marca (menta sobre teal).
     if not SITE["whatsapp"]:
         return ""
-    return f'''<a class="wa-fab" href="https://wa.me/{SITE["whatsapp"]}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" data-whatsapp data-pos="fab">
+    return f'''<aside aria-label="Contacto rápido"><a class="wa-fab" href="https://wa.me/{SITE["whatsapp"]}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" data-whatsapp data-pos="fab">
   <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 .5C7.4.5.5 7.4.5 16c0 2.8.7 5.4 2 7.7L.5 31.5l8-2.1c2.2 1.2 4.8 1.9 7.5 1.9 8.6 0 15.5-6.9 15.5-15.5S24.6.5 16 .5zm0 28c-2.5 0-4.8-.7-6.8-1.8l-.5-.3-4.7 1.2 1.3-4.6-.3-.5C3.9 20.4 3.2 18.3 3.2 16 3.2 8.9 8.9 3.2 16 3.2S28.8 8.9 28.8 16 23.1 28.5 16 28.5zm7-9.6c-.4-.2-2.3-1.1-2.6-1.3-.4-.1-.6-.2-.9.2-.3.4-1 1.3-1.2 1.5-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3.1-1.9-1.1-1-1.9-2.3-2.1-2.7-.2-.4 0-.6.2-.8.2-.2.4-.4.5-.7.2-.2.2-.4.3-.6.1-.3 0-.5 0-.7 0-.2-.9-2.1-1.2-2.9-.3-.7-.6-.6-.9-.7h-.7c-.2 0-.6.1-1 .5-.3.4-1.3 1.3-1.3 3.1s1.3 3.6 1.5 3.9c.2.3 2.6 4 6.3 5.6.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.6.2-1.8-.1-.1-.3-.2-.7-.4z"/></svg>
   <span class="wa-fab-label">WhatsApp</span>
-</a>'''
+</a></aside>'''
 
 
 def jsonld(objects):
@@ -643,7 +643,33 @@ def jsonld(objects):
         out.append('<script type="application/ld+json">' + json.dumps(o, ensure_ascii=False) + '</script>')
     return "\n".join(out)
 
+_ver_cache = {}
+
+def _asset_ver(path):
+    """Huella corta del contenido del archivo. El servidor guarda css/js siete
+    días en el navegador: sin esto, quien ya visitó el sitio vería el HTML nuevo
+    con los estilos (o los videos) anteriores."""
+    if path not in _ver_cache:
+        f = os.path.join(ROOT, path.lstrip("/"))
+        _ver_cache[path] = (hashlib.md5(open(f, "rb").read()).hexdigest()[:8]
+                            if os.path.isfile(f) else "")
+    return _ver_cache[path]
+
+def version_assets(html_text):
+    def rep(m):
+        v = _asset_ver(m.group(2))
+        return f'{m.group(1)}{m.group(2)}?v={v}"' if v else m.group(0)
+    return re.sub(r'((?:href|src|poster)=")(/assets/(?:css|js|video|img)/[^"?#]+)"', rep, html_text)
+
+def hero_preload(body):
+    """El póster del hero es lo primero que se ve: se pide antes que el video."""
+    m = re.search(r'<div class="hero-media"[^>]*><video[^>]*poster="([^"]+)"', body)
+    return (f'\n<link rel="preload" href="{m.group(1)}" as="image" fetchpriority="high">' if m else "")
+
 def document(meta, body):
+    return version_assets(_document(meta, body))
+
+def _document(meta, body):
     canonical = SITE["base_url"] + meta["path"]
     title = meta["title"]
     desc = meta["description"]
@@ -682,7 +708,7 @@ def document(meta, body):
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/playfair-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/playfair-700.woff2" as="font" type="font/woff2" crossorigin>{hero_preload(body)}
 <link rel="stylesheet" href="/assets/css/fonts.css">
 <link rel="stylesheet" href="/assets/css/styles.css">
 {schema}

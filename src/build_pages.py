@@ -328,6 +328,8 @@ def build(g):
             "knowsAbout": ["Captación masiva y habitual", "Fraude financiero",
                            "Decreto 4334 de 2008", "Artículo 316 del Código Penal",
                            "Superintendencia de Sociedades"],
+            "logo": B + "/assets/icons/icon-512.png",
+            "image": B + "/assets/og/og-cover.jpg",
             "email": SITE["email"],
             "telephone": SITE["phone_display"],
             "address": {"@type": "PostalAddress", "addressCountry": "CO",

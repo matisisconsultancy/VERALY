@@ -440,7 +440,7 @@ def build(g):
         '<p class="eyebrow-num">El perímetro</p>'
         '<h2 class="pr-big">La vinculación no se limita <span class="pr-accent">al captador.</span></h2>'
         '<p class="lead" style="max-width:66ch;margin-top:1.1rem;color:var(--dim)">El artículo 5 del Decreto Ley 4334 de 2008 alcanza a representantes legales, miembros de juntas directivas, socios, factores, revisores fiscales, contadores y demás personas vinculadas directa o indirectamente a la operación, y excluye expresamente a quienes solo entregaron sus recursos. La Sentencia C-145 de 2009 condicionó la expresión «o indirectamente» para que no cobije a terceros de buena fe, como empleados y proveedores que actuaron en sus actividades lícitas ordinarias.</p>'
-        '<div class="perim-grid">' + _perim_cards + '</div>'
+        '<div class="perim-grid" tabindex="0" role="region" aria-label="Quiénes pueden quedar vinculados">' + _perim_cards + '</div>'
         '<p class="perim-foot">Si usted está en ese perímetro, su defensa no empieza discutiendo los hechos del esquema: <strong>empieza discutiendo si debe estar ahí.</strong></p>'
         '</div></section>')
     _presu = [
@@ -639,7 +639,7 @@ def build(g):
         # Fotograma real tomado de los videos del sitio (ciudad / arquitectura).
         n = (i % 5) + 1
         return (f'<img class="blog-frame" src="/assets/img/blog/frame-{n}.webp" '
-                f'alt="" loading="lazy" decoding="async">')
+                f'alt="" width="1280" height="720" loading="lazy" decoding="async">')
 
     def read_min(html):
         import re as _re
@@ -739,6 +739,7 @@ def build(g):
         "title": "Análisis · Veraly Grupo Jurídico",
         "description": "Publicaciones sobre las figuras jurídicas del fraude financiero: estructura de los esquemas, presunciones y vías procesales.",
         "active": "analisis", "body_class": "theme-light",
+        "schema": [breadcrumb_schema([("Inicio", "/"), ("Análisis", "/analisis/")])],
     }, analisis_body)
 
     # ---- Artículos /analisis/{slug} ---------------------------------------
@@ -954,6 +955,7 @@ def build(g):
         "title": "Política de cookies · Veraly Grupo Jurídico",
         "description": "Cómo usa Veraly Grupo Jurídico las cookies esenciales y analíticas, y cómo gestionar su preferencia.",
         "active": "", "body_class": "theme-light",
+        "schema": [breadcrumb_schema([("Inicio", "/"), ("Política de cookies", "/politica-de-cookies/")])],
     }, cookies_body)
 
     # =====================================================================
@@ -983,6 +985,7 @@ def build(g):
         "title": "Aviso de privacidad · Veraly Grupo Jurídico",
         "description": "Política de tratamiento de datos personales de Veraly Grupo Jurídico conforme a la Ley 1581 de 2012.",
         "active": "", "body_class": "theme-light",
+        "schema": [breadcrumb_schema([("Inicio", "/"), ("Aviso de privacidad", "/aviso-de-privacidad/")])],
     }, privacidad_body)
 
     legal_body = f'''
@@ -1006,4 +1009,5 @@ def build(g):
         "title": "Aviso legal · Veraly Grupo Jurídico",
         "description": "Titularidad del sitio, alcance de la información publicada y nota de que el contenido es informativo y no constituye asesoría jurídica.",
         "active": "", "body_class": "theme-light",
+        "schema": [breadcrumb_schema([("Inicio", "/"), ("Aviso legal", "/aviso-legal/")])],
     }, legal_body)

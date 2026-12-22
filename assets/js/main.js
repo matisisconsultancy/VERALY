@@ -873,7 +873,13 @@
   /* ---------- Video de fondo del hero: asegura la reproducción ----------
      El atributo autoplay basta en el sitio estático, pero si el navegador o un
      iframe bloquean el autoplay, se reintenta al primer gesto del usuario. */
+  var stillHero = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches);
   function playHeroVideos() {
+    // Quien pide menos movimiento ve el póster (fotograma fijo de la toma).
+    if (stillHero) {
+      $$('video.hero-media-el').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
+      return;
+    }
     $$('video.hero-media-el').forEach(function (v) {
       v.muted = true; v.playsInline = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
       var pr; try { pr = v.play(); } catch (e) {}
@@ -888,6 +894,16 @@
     });
   }
   playHeroVideos();
+  // Fuera de pantalla el video se detiene: ahorra batería y procesador.
+  if (!stillHero && 'IntersectionObserver' in window) {
+    var heroIO = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) { e.target.pause(); return; }
+        var p; try { p = e.target.play(); } catch (x) {} if (p && p.catch) p.catch(function () {});
+      });
+    });
+    $$('video.hero-media-el').forEach(function (v) { heroIO.observe(v); });
+  }
   ['pointerdown', 'touchstart', 'keydown', 'scroll'].forEach(function (ev) {
     window.addEventListener(ev, playHeroVideos, { passive: true, once: true });
   });
