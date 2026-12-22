@@ -938,11 +938,11 @@
     function buildConverge(svg){
       var W=1000,H=640,cx=500,cy=310;svg.setAttribute('viewBox','0 0 '+W+' '+H);
       svg.setAttribute('preserveAspectRatio',svg.dataset.par||'xMidYMid meet');
-      var data=[['HV','Contractual','Hermes Vergara','Derecho contractual y constitucional'],
-                ['KC','Tributario','Kewin S. Canizales','Derecho tributario y migratorio'],
-                ['MB','Corporativo','Miguel Bayter','Derecho corporativo y urbano'],
-                ['JN','Penal','Juan David Naar','Derecho penal e informático'],
-                ['JP','Laboral','Javier Pisciotti','Derecho laboral y seguros']];
+      var data=[['','Contractual','','Derecho contractual y constitucional'],
+                ['SC','Tributario','Santiago Canizales Mesa','Derecho tributario y migratorio'],
+                ['MB','Corporativo','Miguel Enrique Bayter Bechara','Derecho corporativo y urbano'],
+                ['JS','Penal','Juan David Sánchez Naar','Derecho penal e informático'],
+                ['JP','Laboral','Javier Francisco Pisciotti Bayter','Derecho laboral y seguros']];
       var rx=350,ry=215,NR=32,CR=64,GAP=9,LBL=26,i;
       var pts=[],ux=[],uy=[];
       for(i=0;i<5;i++){var a=(-90+i*72)*Math.PI/180;var x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a);
@@ -968,7 +968,7 @@
         svg.classList.toggle('has-sel',curr>=0);}
       function sel(i){if(curr===i){curr=-1;paint();if(detail)detail.classList.remove('show');if(hint)hint.style.display='';return;}
         curr=i;paint();
-        if(detail){detail.classList.add('show');detail.innerHTML='<span class="nm">'+data[i][2]+'</span><span class="rm">'+data[i][3]+'</span>';}
+        if(detail){detail.classList.add('show');detail.innerHTML=(data[i][2]?'<span class="nm">'+data[i][2]+'</span>':'')+'<span class="rm">'+data[i][3]+'</span>';}
         if(hint)hint.style.display='none';}
       svg.__draw=function(){spokes.forEach(function(l){l.style.strokeDashoffset='0';});
         pop.forEach(function(e){e.style.opacity='1';if(e.tagName=='circle')e.style.transform='scale(1)';});};

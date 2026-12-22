@@ -56,14 +56,16 @@ ICON_CLOSE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 # Datos: socios (dato cerrado) y artículos de arranque
 # Formación/cargos PENDIENTES (decisión 03) — marcados como placeholder.
 # ----------------------------------------------------------------------------
+# Nombres confirmados por la firma (correo del 22 de diciembre de 2026). Los slugs
+# conservan la forma anterior para no romper las URL ya publicadas.
 SOCIOS = [
-    {"slug": "kewin-santiago-canizales", "nombre": "Kewin Santiago Canizales",
+    {"slug": "kewin-santiago-canizales", "nombre": "Santiago Canizales Mesa",
      "practica": "Derecho tributario y migratorio",
      "aporte": "Analiza las contingencias tributarias sobre los flujos del esquema y las consecuencias migratorias que alcanzan a vinculados extranjeros."},
-    {"slug": "miguel-bayter", "nombre": "Miguel Bayter",
+    {"slug": "miguel-bayter", "nombre": "Miguel Enrique Bayter Bechara",
      "practica": "Derecho corporativo",
      "aporte": "Aborda las controversias societarias sobre los actos anteriores a la intervención y la responsabilidad de administradores, revisores fiscales y terceros."},
-    {"slug": "juan-david-naar", "nombre": "Juan David Naar",
+    {"slug": "juan-david-naar", "nombre": "Juan David Sánchez Naar",
      "practica": "Derecho penal y derecho informático",
      "aporte": "Conduce la defensa penal por los artículos 316 y 316A y la evidencia digital del esquema, desde los actos urgentes hasta el juicio oral."},
     # Reincorporado a petición de la firma (correo del 17 de noviembre de 2026).
